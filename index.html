@@ -7,7 +7,7 @@
 <meta name="description" content="Sanjana Reddy Katham - MS Applied Data Intelligence at SJSU. Software, data and AI engineer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0f0f0f; --bg2:#151515; --card:#1a1a1a; --line:#2a2a2a; --line2:#383838;
@@ -69,6 +69,7 @@
   .hd-l{padding:0 8px;border-radius:4px;transition:opacity .4s}
   .hd-l.del{color:#ff8a84;background:rgba(255,95,87,.12);text-decoration:line-through}
   .hd-l.add{color:#62e39b;background:rgba(98,227,155,.1)}
+  .hd-stat{color:var(--muted);font-size:.88em;margin-top:4px}.hd-stat .g{color:#62e39b}.hd-stat .r{color:#ff8a84}
   .hcur{display:none}
   .hrole{font-size:clamp(20px,2vw,27px);color:#f1f1f1;font-weight:500;letter-spacing:-.01em;margin-top:26px}
   .hopen{display:flex;align-items:center;gap:12px;font-size:clamp(16px,1.4vw,19px);color:#62e39b;margin:12px 0 38px}
@@ -113,7 +114,7 @@
   .pola{position:absolute;left:50%;top:50%;margin:0;background:#f7f5f0;padding:12px 12px 0;border-radius:3px;box-shadow:0 24px 50px rgba(0,0,0,.6);
     transform:translate(-50%,-50%);opacity:0;transition:transform .65s cubic-bezier(.3,.8,.3,1),opacity .45s;pointer-events:none}
   .pola img{display:block;width:auto;height:auto;max-height:410px;max-width:min(400px,calc(100vw - 80px));object-fit:contain;background:#ddd}
-  .pola figcaption{font:700 25px/1.1 'Caveat',cursive;color:#2a2a2a;text-align:center;padding:10px 6px 13px;max-width:min(400px,calc(100vw - 80px))}
+  .pola figcaption{font:italic 400 24px/1.15 'Instrument Serif',Georgia,serif;letter-spacing:.01em;color:#2b2a27;text-align:center;padding:10px 6px 13px;max-width:min(400px,calc(100vw - 80px))}
   .pctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
   .pnav{all:unset;cursor:pointer;font-size:14px;font-weight:500;padding:8px 16px;border-radius:999px;background:#f1f1f1;color:#111;transition:transform .15s}
   .pnav.prev{background:#232323;color:#eee}.pnav:hover{transform:translateY(-1px)}.pnav:focus-visible{outline:2px solid #62e39b;outline-offset:3px}
@@ -220,15 +221,15 @@
   .srows{display:grid;gap:22px;padding-bottom:40px}
   .srow{position:sticky;display:grid;grid-template-columns:260px 1fr;gap:30px;align-items:center;min-height:190px;
     background:var(--card);border:1px solid var(--line2);border-radius:22px;padding:34px 38px;box-shadow:0 -14px 40px rgba(0,0,0,.45)}
-  .srow:nth-child(1){top:110px;background:#181818}
-  .srow:nth-child(2){top:128px;background:#1b1b1b}
-  .srow:nth-child(3){top:146px;background:#1e1e1e}
-  .srow:nth-child(4){top:164px;background:#212121}
-  .srow:nth-child(5){top:182px;background:#242424}
+  .srow:nth-child(1){top:110px;background:radial-gradient(120% 140% at 100% 0%,rgba(180,160,255,.26),transparent 62%),linear-gradient(135deg,#1f1b30,#141220);border-color:rgba(180,160,255,.22)}
+  .srow:nth-child(2){top:128px;background:radial-gradient(120% 140% at 100% 0%,rgba(143,214,176,.26),transparent 62%),linear-gradient(135deg,#16241e,#101713);border-color:rgba(143,214,176,.22)}
+  .srow:nth-child(3){top:146px;background:radial-gradient(120% 140% at 100% 0%,rgba(255,179,138,.26),transparent 62%),linear-gradient(135deg,#2b1d16,#18120f);border-color:rgba(255,179,138,.22)}
+  .srow:nth-child(4){top:164px;background:radial-gradient(120% 140% at 100% 0%,rgba(255,143,199,.26),transparent 62%),linear-gradient(135deg,#2a1724,#170f15);border-color:rgba(255,143,199,.22)}
+  .srow:nth-child(5){top:182px;background:radial-gradient(120% 140% at 100% 0%,rgba(140,203,255,.26),transparent 62%),linear-gradient(135deg,#14212d,#0f151c);border-color:rgba(140,203,255,.22)}
   .srow .n{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.12em;display:block;margin-bottom:8px}
   .srow h4{font-family:var(--display);font-size:28px;font-weight:500;letter-spacing:-.02em}
   .srow .chips{display:flex;flex-wrap:wrap;gap:9px}
-  .srow .chip{font-size:14px;padding:7px 14px}
+  .srow .chip{font-size:14px;padding:7px 14px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
 
   /* ---------- recognition ---------- */
   .rec{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
@@ -300,6 +301,7 @@
         <div class="hd-l add">+&nbsp; name:&nbsp;&nbsp;&nbsp;Sanjana Reddy Katham</div>
         <div class="hd-l add">+&nbsp; role:&nbsp;&nbsp;&nbsp;software engineer (backend, AI/ML)</div>
         <div class="hd-l add">+&nbsp; status: open to internships, Spring &amp; Summer 2027</div>
+        <div class="hd-l hd-stat">1 file changed, <span class="g">3 insertions(+)</span>, <span class="r">1 deletion(-)</span></div>
       </div>
       <h1 class="name" aria-label="Sanjana Reddy Katham"><span class="ln" id="hn1">Sanjana</span><span class="ln serif" id="hn2">Reddy Katham</span><span class="hcur"></span></h1>
       <p class="hrole">Software Engineer &middot; Backend &amp; AI/ML</p>
@@ -319,7 +321,6 @@
         <figure class="pola"><img src="img/chicago-riverwalk.jpg" alt="Sanjana, Chicago River"><figcaption>Chicago River</figcaption></figure>
       </div>
       <div class="pctl"><button class="pnav prev" type="button" aria-label="Previous photo">&lsaquo; Previous</button><div class="pdots" id="pdots"></div><button class="pnav next" type="button" aria-label="Next photo">Next &rsaquo;</button></div>
-      <div class="pchips" id="pchips"></div>
     </div>
     </div>
   </div>
@@ -405,7 +406,7 @@
 
 <!-- ================= SKILLS ================= -->
 <div class="stack">
-<section id="skills">
+<section id="skills" style="padding-bottom:30px">
   <div class="wrap">
     <div class="sh rv"><h2>Skills</h2><p>Languages, frameworks, data and ML tools I build with.</p></div>
     <div class="srows">
@@ -419,7 +420,7 @@
 </section>
 
 <!-- ================= RECOGNITION ================= -->
-<section id="recognition" style="padding-top:20px">
+<section id="recognition" style="padding-top:0">
   <div class="wrap">
     <div class="sh rv"><h2>Research &amp; Certifications</h2></div>
     <div class="rec">
@@ -470,8 +471,9 @@
     <div class="contact rv">
       <div><h2>Get in touch</h2><p>Hiring for Spring or Summer 2027, or just want to say hi?</p></div>
       <div class="acts">
-        <a class="btn light" href="mailto:sanjureddykatham@gmail.com">sanjureddykatham@gmail.com</a>
+        <a class="btn light" href="mailto:sanjureddykatham@gmail.com">Email me</a>
         <a class="btn" href="https://www.linkedin.com/in/sanjana-reddy-katham/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn" href="https://github.com/SanjuReddyK" target="_blank" rel="noopener">GitHub</a>
       </div>
     </div>
     <div class="copy"><span>&copy; 2026 Sanjana Reddy Katham</span><span>San Jos&eacute;, CA</span></div>
@@ -718,7 +720,7 @@ const qi=new URLSearchParams(location.search).get('intro');if(['blur','rise','wi
     [l1,l2].forEach(el=>{el.classList.remove('red');el.classList.add('green')});ls[1].classList.add('on');
     for(const[el,t]of[[l1,'Sanjana'],[l2,'Reddy Katham']])for(let i=1;i<=t.length;i++){put(el,t.slice(0,i));await sl(60+Math.random()*35)}
     await sl(300);[l1,l2].forEach(el=>el.classList.remove('green'));
-    ls[2].classList.add('on');role.classList.add('on');await sl(500);ls[3].classList.add('on');open.classList.add('on');
+    ls[2].classList.add('on');role.classList.add('on');await sl(500);ls[3].classList.add('on');open.classList.add('on');await sl(400);ls[4].classList.add('on');
   })();
 })();
 requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('loaded'),80));
@@ -730,7 +732,7 @@ requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('loaded'),8
   const rot=k=>((Math.sin(k*91.7)*10000)%1)*3;
   const caps=cards.map(c=>c.querySelector('figcaption').textContent);
   const dots=caps.map((c,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(k+1)+': '+c);b.onclick=()=>go(k,k>=i?1:-1);dotsEl.appendChild(b);return b});
-  const chips=caps.map((c,k)=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(k,k>=i?1:-1);chipsEl.appendChild(b);return b});
+  const chips=[];
   let i=0,timer=null,paused=false;
   function paint(prev,dir){
     cards.forEach((c,k)=>{
