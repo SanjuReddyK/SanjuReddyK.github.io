@@ -7,7 +7,7 @@
 <meta name="description" content="Sanjana Reddy Katham - MS Applied Data Intelligence at SJSU. Software, data and AI engineer.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
   :root{
     --bg:#0f0f0f; --bg2:#151515; --card:#1a1a1a; --line:#2a2a2a; --line2:#383838;
@@ -16,8 +16,8 @@
     --ease:cubic-bezier(.22,.8,.22,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:80px}
-  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  html{scroll-behavior:smooth;scroll-padding-top:0}
+  body{background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
   a{color:inherit;text-decoration:none}
   button{font:inherit;color:inherit}
   ::selection{background:#fff;color:#000}
@@ -43,40 +43,100 @@
   .name{font-family:var(--display);font-weight:600;font-size:clamp(46px,6.2vw,94px);line-height:.98;letter-spacing:-.045em}
   .name .ln{display:block;overflow:hidden;padding-bottom:.06em;white-space:nowrap}
   .name .ln.serif{font-weight:300;color:#8f8f8f;letter-spacing:-.04em}
-  .name .ch{display:inline-block;transform:translateY(105%);transition:transform .9s var(--ease)}
-  .loaded .name .ch{transform:none}
-  .name .ch.sc{color:#62e39b}
-  .name{cursor:default}
+  .name .ch{display:inline-block}
+  /* A: blur-in */
+  .name[data-intro=blur] .ch{opacity:0;filter:blur(14px);transform:translateY(.12em) scale(1.06);transition:opacity 1s var(--ease),filter 1s var(--ease),transform 1s var(--ease)}
+  .loaded .name[data-intro=blur] .ch{opacity:1;filter:none;transform:none}
+  /* B: rise from a mask */
+  .name[data-intro=rise] .ch{transform:translateY(105%);transition:transform .9s var(--ease)}
+  .loaded .name[data-intro=rise] .ch{transform:none}
+  /* C: light sweep wipe */
+  .name[data-intro=wipe] .ln{clip-path:inset(0 100% 0 0);transition:clip-path 1.3s cubic-bezier(.7,0,.2,1)}
+  .name[data-intro=wipe] .ln.serif{transition-delay:.35s}
+  .loaded .name[data-intro=wipe] .ln{clip-path:inset(0 -2% 0 0)}
+  /* D: weight wave */
+  .name[data-intro=weight] .ch{opacity:.15;font-variation-settings:'wght' 200;transition:opacity .8s var(--ease),font-variation-settings 1.1s var(--ease)}
+  .loaded .name[data-intro=weight] .ln:first-child .ch{opacity:1;font-variation-settings:'wght' 650}
+  .loaded .name[data-intro=weight] .ln.serif .ch{opacity:1;font-variation-settings:'wght' 300}
   .flip{position:relative;height:30px;margin:30px 0 36px;perspective:600px;opacity:0;transition:opacity .9s var(--ease) .8s}
   .flip span{position:absolute;left:18px;top:0;white-space:nowrap;font-size:clamp(15px,1.4vw,19px);color:#cfcfcf;
     transform-origin:50% 50% -15px;transform:rotateX(-90deg);opacity:0;transition:transform .7s var(--ease),opacity .5s}
   .flip span.on{transform:rotateX(0);opacity:1}
   .flip span.out{transform:rotateX(90deg);opacity:0}
   .flip::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#62e39b;box-shadow:0 0 10px #62e39b}
+  .hdiff{font:15px/1.75 var(--mono);color:var(--muted);margin-bottom:26px;max-width:580px}
+  .hd-head{color:#cfcfcf;margin-bottom:4px}.hd-hash{color:#ffc15e;margin-right:10px}
+  .hd-l{padding:0 8px;border-radius:4px;transition:opacity .4s}
+  .hd-l.del{color:#ff8a84;background:rgba(255,95,87,.12);text-decoration:line-through}
+  .hd-l.add{color:#62e39b;background:rgba(98,227,155,.1)}
+  .hcur{display:none}
+  .hrole{font-size:clamp(20px,2vw,27px);color:#f1f1f1;font-weight:500;letter-spacing:-.01em;margin-top:26px}
+  .hopen{display:flex;align-items:center;gap:12px;font-size:clamp(16px,1.4vw,19px);color:#62e39b;margin:12px 0 38px}
+  .hdot{width:9px;height:9px;border-radius:50%;background:#62e39b;flex:none;animation:hpulse 1.8s infinite}
+  @keyframes hpulse{0%{box-shadow:0 0 0 0 rgba(98,227,155,.6)}100%{box-shadow:0 0 0 12px rgba(98,227,155,0)}}
+  @keyframes hblink{50%{opacity:0}}
+  .js-diff .hd-l{opacity:0}.js-diff .hd-l.on{opacity:1}
+  .js-diff .name .ln{min-height:1.04em}
+  .js-diff .hcur{display:inline-block;width:.06em;height:.8em;background:#f1f1f1;margin-left:.04em;vertical-align:-.02em;animation:hblink 1s steps(1) infinite}
+  .name .ln.red{color:#ff8a84;text-decoration:line-through;text-decoration-thickness:4px}
+  .name .ln.green{color:#62e39b}
+  .js-diff .hrole,.js-diff .hopen{opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+  .js-diff .hrole.on,.js-diff .hopen.on{opacity:1;transform:none}
+  @media (max-width:600px){.hdiff{font-size:11.5px;line-height:1.7}}
   .hcta{display:flex;gap:10px;flex-wrap:wrap;opacity:0;transform:translateY(12px);transition:.9s var(--ease) .7s}
   .loaded .flip{opacity:1}.loaded .hcta{opacity:1;transform:none}
-  .arch{position:relative;justify-self:end;width:min(100%,360px);opacity:0;transform:translateY(30px);transition:1.1s var(--ease) .3s}
-  .loaded .arch{opacity:1;transform:none}
-  .arch .frame{aspect-ratio:4/5;border-radius:999px 999px 26px 26px;overflow:hidden;border:1px solid var(--line2);background:#1d1d1d}
-  .arch img{width:100%;height:100%;object-fit:cover;object-position:50% 70%;transition:transform 1.2s var(--ease)}
-  .arch:hover img{transform:scale(1.05)}
-  .arch .loc{position:absolute;right:16px;bottom:16px;font-size:12px;background:rgba(15,15,15,.7);backdrop-filter:blur(8px);border:1px solid var(--line2);border-radius:999px;padding:5px 11px;color:#ddd}
+  .hdeck{justify-self:end;width:min(100%,340px);opacity:0;transform:translateY(30px);transition:1.1s var(--ease) .3s}
+  .loaded .hdeck{opacity:1;transform:none}
+  .cards{position:relative;aspect-ratio:4/5;cursor:pointer;outline:none}
+  .cards:focus-visible{outline:1px solid #62e39b;outline-offset:8px;border-radius:24px}
+  .card{position:absolute;inset:0;border-radius:180px 180px 24px 24px;overflow:hidden;border:1px solid var(--line2);background:#1d1d1d;
+    transition:transform .9s var(--ease),opacity .9s var(--ease),filter .9s var(--ease);opacity:0;transform:translateX(0) scale(.86);pointer-events:none}
+  .card img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+  .card.p0{opacity:1;transform:none;z-index:3;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+  .card.p1{opacity:1;transform:translateX(-26px) rotate(-5deg) scale(.95);z-index:2;filter:brightness(.55)}
+  .card.p2{opacity:1;transform:translateX(26px) rotate(5deg) scale(.95);z-index:1;filter:brightness(.4)}
+  .card.leave{opacity:0;transform:translateX(70px) rotate(9deg) scale(.95);z-index:4}
+  .dctl{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-top:22px}
+  .cap{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);line-height:1.5;min-height:3em}
+  .segs{display:flex;gap:5px;flex:none;padding-top:1px}
+  .segs button{all:unset;cursor:pointer;width:18px;height:14px;display:flex;align-items:center}
+  .segs button i{display:block;width:100%;height:2px;border-radius:2px;background:#333;overflow:hidden;position:relative}
+  .segs button i::after{content:"";position:absolute;inset:0;background:#e9e9e9;transform:scaleX(0);transform-origin:left}
+  .segs button.done i::after{transform:scaleX(1)}
+  .segs button.on i::after{animation:seg var(--dur,2s) linear forwards}
+  .hdeck.paused .segs button.on i::after{animation-play-state:paused}
+  .segs button:focus-visible i{outline:1px solid #62e39b;outline-offset:3px}
+  @keyframes seg{to{transform:scaleX(1)}}
+  .hdeck{width:min(100%,440px)}
+  .pstage{position:relative;height:500px;outline:none;touch-action:pan-y;cursor:pointer}
+  .pstage:focus-visible{outline:1px solid #62e39b;outline-offset:8px;border-radius:12px}
+  .pola{position:absolute;left:50%;top:50%;margin:0;background:#f7f5f0;padding:12px 12px 0;border-radius:3px;box-shadow:0 24px 50px rgba(0,0,0,.6);
+    transform:translate(-50%,-50%);opacity:0;transition:transform .65s cubic-bezier(.3,.8,.3,1),opacity .45s;pointer-events:none}
+  .pola img{display:block;width:auto;height:auto;max-height:410px;max-width:min(400px,calc(100vw - 80px));object-fit:contain;background:#ddd}
+  .pola figcaption{font:700 25px/1.1 'Caveat',cursive;color:#2a2a2a;text-align:center;padding:10px 6px 13px;max-width:min(400px,calc(100vw - 80px))}
+  .pctl{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:10px}
+  .pnav{all:unset;cursor:pointer;font-size:14px;font-weight:500;padding:8px 16px;border-radius:999px;background:#f1f1f1;color:#111;transition:transform .15s}
+  .pnav.prev{background:#232323;color:#eee}.pnav:hover{transform:translateY(-1px)}.pnav:focus-visible{outline:2px solid #62e39b;outline-offset:3px}
+  .pdots{display:flex;gap:7px}
+  .pdots button{all:unset;cursor:pointer;width:8px;height:8px;border-radius:50%;background:#444;transition:.25s}
+  .pdots button.on{background:#f1f1f1;width:22px;border-radius:5px}
+  .pchips{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:16px}
+  .pchips button{all:unset;cursor:pointer;padding:5px 12px;border-radius:999px;border:1px solid #333;color:#bbb;font-size:12.5px;transition:.2s}
+  .pchips button::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#555;margin-right:7px;vertical-align:1px}
+  .pchips button:hover{border-color:#555;color:#eee}
+  .pchips button.on{background:#f1f1f1;color:#111;border-color:#f1f1f1}.pchips button.on::before{background:#e63946}
+  .pchips button:focus-visible{outline:2px solid #62e39b;outline-offset:2px}
+  /* sections as stacked pages */
+  .stack{position:sticky;top:var(--st,0px);background:var(--bg);isolation:isolate}
+  .stack:not(.hero){border-radius:28px 28px 0 0;border-top:1px solid var(--line);box-shadow:0 -24px 60px rgba(0,0,0,.55)}
+  .stack::after{content:"";position:absolute;inset:0;background:#000;opacity:calc(var(--p,0)*.55);pointer-events:none;border-radius:inherit;z-index:5}
+  footer.stack{margin-top:0}
   .ticker{margin-top:70px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden;padding:16px 0;
     mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
   .ticker .tr{display:flex;width:max-content;animation:tick 38s linear infinite}
   .ticker span{font-size:14px;color:var(--muted);padding:0 26px;white-space:nowrap}
   .ticker span::after{content:"\2726";margin-left:52px;color:var(--dim)}
   @keyframes tick{to{transform:translateX(-50%)}}
-
-  /* ---------- gallery ---------- */
-  .slide-row{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
-  .slide-row .track{display:flex;gap:18px;width:max-content;animation:ltr 60s linear infinite}
-  .slide-row:hover .track{animation-play-state:paused}
-  @keyframes ltr{from{transform:translateX(-50%)}to{transform:translateX(0)}}
-  .slide-row figure{flex:none;width:240px}
-  .slide-row img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;display:block;border:1px solid var(--line);filter:saturate(.92);transition:filter .4s,transform .5s var(--ease)}
-  .slide-row figure:hover img{filter:saturate(1.08);transform:translateY(-4px)}
-  .slide-row figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-top:10px}
 
   /* ---------- shared ---------- */
   section{padding:120px 0}
@@ -113,7 +173,7 @@
   .ctrl button{width:38px;height:38px;border-radius:50%;border:0;background:#e9e9e9;color:#111;cursor:pointer;font-size:16px;transition:.2s}
   .ctrl button:hover{background:#fff;transform:scale(1.06)}
 
-  .pview{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;min-height:400px}
+  .pview{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:start;min-height:400px}
   .pinfo .kind{font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:12px}
   .pinfo h3{font-family:var(--display);font-size:clamp(34px,4vw,48px);font-weight:400;letter-spacing:-.03em;line-height:1.05}
   .pinfo .desc{color:var(--muted);font-size:15.5px;margin:16px 0 20px;max-width:440px}
@@ -122,12 +182,11 @@
   .pinfo > *{transition:opacity .35s var(--ease),transform .35s var(--ease)}
   .pinfo.swap > *{opacity:0;transform:translateY(10px)}
   .more{max-height:0;overflow:hidden;transition:max-height .5s var(--ease)}
-  .more.open{max-height:400px}
-  .more dl{display:grid;gap:12px;padding:4px 0 26px;max-width:460px}
-  .more div{display:grid;grid-template-columns:70px 1fr;gap:12px;font-size:14.5px}
-  .more dt{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);padding-top:3px}
-  .more dd{color:var(--muted)}
-  .more .res dd{color:var(--text)}
+  .more.open{max-height:900px}
+  .hl{display:grid;gap:10px;padding:2px 0 26px 18px;max-width:480px}
+  .hl li{font-size:14.5px;line-height:1.55;color:var(--muted)}
+  .hl li::marker{color:var(--dim)}
+  .hl li b{color:var(--text);font-weight:600}
 
   .deck{position:relative;height:380px;perspective:1200px}
   .cover{position:absolute;left:0;right:0;bottom:0;height:300px;border-radius:16px;border:1px solid var(--line2);background:#121212;
@@ -200,8 +259,7 @@
 
   @media (max-width:900px){
     .flip{height:52px}.flip span{white-space:normal;width:calc(100% - 18px);line-height:1.35}.flip::before{top:15px}
-    .hgrid{grid-template-columns:1fr;gap:50px}.arch{justify-self:center;width:min(80%,320px)}.arch .hi{left:-10px}
-    .slide-row figure{width:180px}
+    .hgrid{grid-template-columns:1fr;gap:50px}.hdeck{justify-self:center;width:100%}.pstage{height:430px}.pola img{max-height:330px}.arch .hi{left:-10px}
     .nav{grid-template-columns:1fr auto;padding:14px 20px}.pills{display:none}
     .wrap{padding:0 22px}
     section{padding:90px 0}
@@ -229,42 +287,52 @@
     <a href="#education">Education</a>
     <a href="#contact">Contact</a>
   </div>
-  <a class="resume" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+  <a class="resume" href="https://github.com/SanjuReddyK" target="_blank" rel="noopener">GitHub &nearr;</a>
 </nav>
 
 <!-- ================= HERO ================= -->
-<header class="hero" id="top">
+<header class="hero stack" id="top">
   <div class="wrap hgrid">
     <div>
-      <h1 class="name" aria-label="Sanjana Reddy Katham"><span class="ln" data-split>Sanjana</span><span class="ln serif" data-split>Reddy Katham</span></h1>
-      <div class="flip" id="flip" aria-live="polite">
-        <span class="on">MS Applied Data Intelligence @ San Jos&eacute; State University</span>
-        <span>Open to internships for Spring and Summer 2027</span>
-        <span>Software Engineer &middot; Backend &amp; AI/ML</span>
+      <div class="hdiff" aria-hidden="true">
+        <div class="hd-head"><span class="hd-hash">a3f9c21</span>feat: open to Spring &amp; Summer 2027 internships</div>
+        <div class="hd-l del">-&nbsp; hello, world</div>
+        <div class="hd-l add">+&nbsp; name:&nbsp;&nbsp;&nbsp;Sanjana Reddy Katham</div>
+        <div class="hd-l add">+&nbsp; role:&nbsp;&nbsp;&nbsp;software engineer (backend, AI/ML)</div>
+        <div class="hd-l add">+&nbsp; status: open to internships, Spring &amp; Summer 2027</div>
       </div>
+      <h1 class="name" aria-label="Sanjana Reddy Katham"><span class="ln" id="hn1">Sanjana</span><span class="ln serif" id="hn2">Reddy Katham</span><span class="hcur"></span></h1>
+      <p class="hrole">Software Engineer &middot; Backend &amp; AI/ML</p>
+      <p class="hopen"><span class="hdot"></span>Open to Spring &amp; Summer 2027 internships</p>
       <div class="hcta">
         <a class="btn light" href="#projects">See my work &darr;</a>
       </div>
     </div>
-    <figure class="arch" id="arch">
-      <div class="frame"><img src="img/chicago-river.jpg" alt="Sanjana Reddy Katham at the Chicago Riverwalk"></div>
-    </figure>
+    <div class="hdeck" id="hdeck">
+      <div class="pstage" id="pstage" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Photos of Sanjana. Use the buttons, swipe, or the arrow keys.">
+        <figure class="pola"><img src="img/chicago-river.jpg" alt="Sanjana, Chicago Riverwalk"><figcaption>Chicago Riverwalk</figcaption></figure>
+        <figure class="pola"><img src="img/yosemite.jpg" alt="Sanjana, Yosemite"><figcaption>Yosemite</figcaption></figure>
+        <figure class="pola"><img src="img/chicago-360-2.jpg" alt="Sanjana, 360 Chicago Observation Deck"><figcaption>360 Chicago Observation Deck</figcaption></figure>
+        <figure class="pola"><img src="img/portrait.jpg" alt="Sanjana, Moro Rock Trail, Sequoia National Park"><figcaption>Moro Rock Trail, Sequoia National Park</figcaption></figure>
+        <figure class="pola"><img src="img/golden-gate.jpg" alt="Sanjana, Kirby Cove, San Francisco"><figcaption>Kirby Cove, San Francisco</figcaption></figure>
+        <figure class="pola"><img src="img/edge-ai-hack.jpg" alt="Sanjana, HP x SJSU Edge AI Hack 2026"><figcaption>HP x SJSU Edge AI Hack 2026</figcaption></figure>
+        <figure class="pola"><img src="img/chicago-riverwalk.jpg" alt="Sanjana, Chicago River"><figcaption>Chicago River</figcaption></figure>
+      </div>
+      <div class="pctl"><button class="pnav prev" type="button" aria-label="Previous photo">&lsaquo; Previous</button><div class="pdots" id="pdots"></div><button class="pnav next" type="button" aria-label="Next photo">Next &rsaquo;</button></div>
+      <div class="pchips" id="pchips"></div>
+    </div>
+    </div>
   </div>
-  <div class="ticker" aria-hidden="true"><div class="tr">
-    <span>AI agents</span><span>Data pipelines</span><span>Machine learning</span><span>Backend systems</span><span>Published at ICPR 2024</span><span>AWS Certified</span>
-    <span>AI agents</span><span>Data pipelines</span><span>Machine learning</span><span>Backend systems</span><span>Published at ICPR 2024</span><span>AWS Certified</span>
-  </div></div>
 </header>
 
 <!-- ================= ABOUT ================= -->
-<section id="about">
+<section class="stack" id="about">
   <div class="wrap about">
     <div class="rv">
       <h2>About Me</h2>
-      <p>Hi, I'm Sanjana, thanks for stopping by. I'm doing my <b>master's in Applied Data Intelligence at San Jos&eacute; State</b>. Before that I was a <b>software engineer at testRigor</b>, and a data engineering intern at Narkha. I like building things that keep working when something goes wrong: AI agents that get graded, data pipelines that check themselves, and storage that survives crashes.</p>
+      <p>I'm a master's student in <b>Applied Data Intelligence at San Jos&eacute; State University</b>, focused on AI engineering, data science and backend systems. Previously, I was a <b>software engineer at testRigor</b>, where I built and maintained 1,000+ automated tests across web, mobile and Salesforce applications, and a <b>data engineering intern at Narkha</b>, where I built AWS data pipelines. I build systems that are measurable and reliable: AI agents with evaluation suites, pipelines with automated data checks, and storage that survives failures.</p>
       <div class="links">
-        <a class="btn light" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
-        <a class="btn" href="https://github.com/SanjuReddyK" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn light" href="https://github.com/SanjuReddyK" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://www.linkedin.com/in/sanjana-reddy-katham/" target="_blank" rel="noopener">LinkedIn</a>
         <a class="btn" href="mailto:sanjureddykatham@gmail.com">Email</a>
       </div>
@@ -279,21 +347,16 @@
   </div>
 </section>
 
-<!-- ================= GALLERY ================= -->
-<section id="life" style="padding:20px 0 80px">
-  <div class="wrap"><div class="sh rv"><h2>Off the clock</h2><p>Hackathons, trails and new cities.</p></div></div>
-  <div class="slide-row rv"><div class="track"><figure><img src="img/edge-ai-hack.jpg" alt="HP x SJSU Edge AI Hack 2026" loading="lazy"><figcaption>HP x SJSU Edge AI Hack 2026</figcaption></figure><figure><img src="img/golden-gate.jpg" alt="San Francisco" loading="lazy"><figcaption>San Francisco</figcaption></figure><figure><img src="img/yosemite.jpg" alt="Yosemite" loading="lazy"><figcaption>Yosemite</figcaption></figure><figure><img src="img/chicago-skyline.jpg" alt="Chicago" loading="lazy"><figcaption>Chicago</figcaption></figure><figure><img src="img/portrait.jpg" alt="Sanjana in the mountains" loading="lazy"><figcaption>Sierra Nevada views</figcaption></figure><figure><img src="img/chicago-view.jpg" alt="Above Chicago" loading="lazy"><figcaption>Above Chicago</figcaption></figure><figure><img src="img/chicago-bridge.jpg" alt="Chicago" loading="lazy"><figcaption>Chicago</figcaption></figure><figure><img src="img/chicago-riverwalk.jpg" alt="Chicago River" loading="lazy"><figcaption>Chicago River</figcaption></figure><figure aria-hidden="true"><img src="img/edge-ai-hack.jpg" alt="HP x SJSU Edge AI Hack 2026" loading="lazy"><figcaption>HP x SJSU Edge AI Hack 2026</figcaption></figure><figure aria-hidden="true"><img src="img/golden-gate.jpg" alt="San Francisco" loading="lazy"><figcaption>San Francisco</figcaption></figure><figure aria-hidden="true"><img src="img/yosemite.jpg" alt="Yosemite" loading="lazy"><figcaption>Yosemite</figcaption></figure><figure aria-hidden="true"><img src="img/chicago-skyline.jpg" alt="Chicago" loading="lazy"><figcaption>Chicago</figcaption></figure><figure aria-hidden="true"><img src="img/portrait.jpg" alt="Sanjana in the mountains" loading="lazy"><figcaption>Sierra Nevada views</figcaption></figure><figure aria-hidden="true"><img src="img/chicago-view.jpg" alt="Above Chicago" loading="lazy"><figcaption>Above Chicago</figcaption></figure><figure aria-hidden="true"><img src="img/chicago-bridge.jpg" alt="Chicago" loading="lazy"><figcaption>Chicago</figcaption></figure><figure aria-hidden="true"><img src="img/chicago-riverwalk.jpg" alt="Chicago River" loading="lazy"><figcaption>Chicago River</figcaption></figure></div></div>
-</section>
-
 <!-- ================= PROJECTS ================= -->
-<section id="projects">
+<section class="stack" id="projects">
   <div class="wrap">
-    <div class="sh rv"><h2>Projects</h2><p>AI agents, data pipelines, ML and systems.</p></div>
+    <div class="sh rv"><h2>Projects</h2><p>AI engineering, data science, data engineering and systems.</p></div>
     <div class="ptop rv">
       <div class="tabs" id="ptabs">
         <button class="on" data-f="all">All</button>
         <button data-f="ai">AI/ML</button>
-        <button data-f="data">Data</button>
+        <button data-f="ds">Data Science</button>
+        <button data-f="de">Data Engineering</button>
         <button data-f="sys">Systems</button>
       </div>
       <div class="ctrl"><button id="prev" aria-label="Previous project">&larr;</button><span id="pcount">01 / 04</span><button id="next" aria-label="Next project">&rarr;</button></div>
@@ -309,7 +372,7 @@
 </section>
 
 <!-- ================= EXPERIENCE ================= -->
-<section id="experience">
+<section class="stack" id="experience">
   <div class="wrap">
     <div class="sh rv"><h2>Experience</h2></div>
     <div class="xp">
@@ -341,6 +404,7 @@
 </section>
 
 <!-- ================= SKILLS ================= -->
+<div class="stack">
 <section id="skills">
   <div class="wrap">
     <div class="sh rv"><h2>Skills</h2><p>Languages, frameworks, data and ML tools I build with.</p></div>
@@ -374,9 +438,10 @@
     </div>
   </div>
 </section>
+</div>
 
 <!-- ================= EDUCATION ================= -->
-<section id="education">
+<section class="stack" id="education">
   <div class="wrap">
     <div class="sh rv"><h2>Education</h2><p>Where I studied, and the fundamentals under everything above.</p></div>
     <div class="edu">
@@ -400,7 +465,7 @@
 </section>
 
 <!-- ================= CONTACT ================= -->
-<footer id="contact">
+<footer class="stack" id="contact">
   <div class="wrap">
     <div class="contact rv">
       <div><h2>Get in touch</h2><p>Hiring for Spring or Summer 2027, or just want to say hi?</p></div>
@@ -413,30 +478,165 @@
   </div>
 </footer>
 
+
+
+
+
+
+
+
 <script>
 /* ---------- project data ---------- */
 const P=[
- {id:'switchyard',f:'ai',kind:'AI Engineering &middot; Agents',name:'Switchyard',lab:'AI agents &middot; 2026',tint:'rgba(150,120,255,.22)',
+ {id:'switchyard',f:'ai',kind:'AI Engineering &middot; Agents',name:'Switchyard',lab:'AI agents',tint:'rgba(150,120,255,.22)',
   desc:'A multi-agent AI system for a simulated retail business, with an evaluation suite and safety guardrails built in.',
   tag:'AI agents you can <b>measure and trust</b>.',
-  chips:['Python','Google ADK','Gemini','MCP','pgvector','BigQuery'],
-  pbr:['AI assistants that act for a business can make mistakes or be tricked into leaking data.','A planner agent that routes work to retrieval, SQL and action agents, graded by a 500-task test suite.','86.8% of tasks done correctly and 98% of 150 attack attempts blocked.']},
- {id:'ev',f:'data',kind:'Data Engineering &middot; Group project',name:'EV Charging Analytics',lab:'Data pipeline &middot; 2026',tint:'rgba(80,220,160,.18)',
+  chips:['Python','Google ADK','Gemini','Vertex AI','MCP','pgvector','BigQuery'],
+  pbr:['AI assistants that act for a business can make mistakes or be tricked into leaking data.','A planner agent that routes work to retrieval, SQL and action agents, graded by a 500-task evaluation suite.','86.8% end-to-end task success and 98% of 150 prompt-injection attempts blocked.']},
+ {id:'answerloop',f:'ai',kind:'Machine Learning &middot; Ranking',name:'AnswerLoop',lab:'ML platform',tint:'rgba(255,160,90,.2)',
+  desc:'A Q&amp;A routing and answer-quality platform trained on 1.5M Stack Exchange posts.',
+  tag:'The right question to <b>the right person</b>.',
+  chips:['Python','scikit-learn','FastAPI','MongoDB','Claude API'],
+  pbr:['On Q&amp;A sites, questions wait too long and good answers get buried.','A gradient-boosted answer-quality classifier plus a ranking algorithm that routes questions to the best answerers.','0.88 ROC-AUC on held-out data, with LLM calls used only for unclear cases.']},
+ {id:'ev',f:'de',kind:'Data Engineering &middot; Group project',name:'EV Charging Analytics',lab:'Data pipeline',tint:'rgba(80,220,160,.18)',
   desc:'An ELT pipeline that combines three federal datasets to show where EV charging is falling behind EV adoption.',
   tag:'Where chargers fall behind cars, <b>refreshed daily</b>.',
   chips:['Airflow','Snowflake','dbt','SQL','Preset'],
-  pbr:["It's hard to see which places have too few chargers for the number of electric cars.",'Airflow DAGs feeding a four-layer Snowflake warehouse modeled in dbt, with a live Preset dashboard.','82K stations refreshed daily, checked by 145 automated data tests.']},
- {id:'answerloop',f:'ai',kind:'Machine Learning &middot; Ranking',name:'AnswerLoop',lab:'ML platform &middot; 2026',tint:'rgba(255,160,90,.2)',
-  desc:'A Q&A routing and answer-quality platform trained on 1.5M Stack Exchange posts.',
-  tag:'The right question to <b>the right person</b>.',
-  chips:['Python','scikit-learn','FastAPI','MongoDB','Claude API'],
-  pbr:['On Q&A sites, questions wait too long and good answers get buried.','A gradient-boosted answer-quality model plus a ranking algorithm that routes questions to the best answerers.','0.88 ROC-AUC on held-out data, with LLM calls used only for unclear cases.']},
- {id:'vesperkv',f:'sys',kind:'Systems &middot; Storage',name:'VesperKV',lab:'Storage engine &middot; 2026',tint:'rgba(90,170,255,.2)',
+  pbr:["It's hard to see which places have too few chargers for the number of electric cars.",'Airflow DAGs feeding a four-layer Snowflake warehouse modeled in dbt, with a live Preset dashboard.','~82K stations refreshed daily, checked by 145 automated data tests.']},
+ {id:'vesperkv',f:'sys',kind:'Systems &middot; Storage',name:'VesperKV',lab:'Storage engine',tint:'rgba(90,170,255,.2)',
   desc:'A crash-safe LSM-tree key-value store written from scratch in Go.',
   tag:'A database that <b>survives crashes</b>.',
   chips:['Go','LSM tree','Write-ahead log','Bloom filters'],
-  pbr:['A database must never lose saved data, even if the computer crashes mid-write.','A write-ahead log, skip-list memtables, SSTables with Bloom filters and background compaction.','100% of acknowledged writes recovered across 100 injected crashes.']}
+  pbr:['A database must never lose saved data, even if the computer crashes mid-write.','A write-ahead log, skip-list memtables, SSTables with Bloom filters and background compaction.','100% of acknowledged writes recovered across 100 injected crashes.']},
+ {id:'docket',f:'ai',kind:'AI Engineering &middot; RAG',name:'Docket',lab:'Retrieval',tint:'rgba(120,200,255,.18)',
+  desc:'Hybrid-retrieval RAG over 510 legal contracts, with access control and a citation verifier.',
+  tag:'Answers from contracts, <b>with sources</b>.',
+  chips:['Python','FastAPI','PostgreSQL','pgvector','Claude API','AWS ECS'],
+  pbr:['Plain vector search misses exact clause wording, and answers need to stay within what each user may see.','BM25 plus pgvector fusion with cross-encoder reranking, matter-level access control, and a verifier that rejects unsupported quotes.','Clause Recall@10 up 8 points over dense-only search, at under 200 ms p95.']},
+ {id:'citegmp',f:'ai',kind:'AI Engineering &middot; RAG',name:'CiteGMP',lab:'Evaluated RAG',tint:'rgba(140,230,190,.18)',
+  desc:'A cited, evaluated RAG system over FDA manufacturing regulations that says "not found" instead of guessing.',
+  tag:'Regulation answers that <b>know when to stop</b>.',
+  chips:['Python','PostgreSQL','pgvector','Cross-encoder','Claude API'],
+  pbr:['Answers about FDA rules must cite the exact section and should never invent one.','Hybrid full-text and vector retrieval with reranking, an abstention path, and an LLM-judged faithfulness check.','85% hit rate@5, 84% of unanswerable questions correctly declined, 91% faithfulness.']},
+ {id:'patchbay',f:'ai',kind:'AI Engineering &middot; Coding agent',name:'Patchbay',lab:'Sandboxed agent',tint:'rgba(255,120,150,.18)',
+  desc:'A framework-free coding agent that fixes bugs in real repos, run inside a locked-down sandbox.',
+  tag:'A coding agent <b>on a short leash</b>.',
+  chips:['Python','Docker','Ollama'],
+  pbr:['Coding agents can run unsafe commands and are hard to compare without a fair benchmark.','An agent loop that searches, edits and tests code through tool calls, inside a no-network Docker sandbox, plus a bug benchmark.','Fixed 52% of benchmark tasks and blocked all 30 unsafe-command tests.']},
+ {id:'drivewatch',f:'ds',kind:'Data Science &middot; Predictive maintenance',name:'DriveWatch',lab:'Failure prediction',tint:'rgba(255,190,110,.18)',
+  desc:'Predicts hard-drive failures from 58M daily drive-health records.',
+  tag:'Catching failing drives <b>before they die</b>.',
+  chips:['Python','SQL','pandas','XGBoost','SHAP','Streamlit'],
+  pbr:['Drive failures are rare, so naive models either miss them or raise constant false alarms.','Statistical tests to pick predictors, time-based model comparison, and a Streamlit app with an adjustable alert threshold.','Caught 48% of failing drives at a 1% false-alarm rate on a future quarter.']},
+ {id:'forecastlab',f:'ds',kind:'Data Science &middot; Forecasting',name:'ForecastLab',lab:'Financial forecasting',tint:'rgba(110,200,255,.18)',
+  desc:'Forecasts and backtests quarterly financials for 50 companies using SEC and FRED data.',
+  tag:'Forecasts you can <b>backtest</b>.',
+  chips:['Databricks','XGBoost','ARIMA','SHAP','MLflow'],
+  pbr:['Financial forecasts are only useful if they hold up across many past periods.','Seasonal-naive and ARIMA baselines against XGBoost, scored with rolling-origin backtests and explained with SHAP.','8% lower WAPE than the best baseline.']},
+ {id:'batchlens',f:'ds',kind:'Data Science &middot; Process analytics',name:'BatchLens',lab:'Batch analytics',tint:'rgba(200,160,255,.18)',
+  desc:'Analytics for 100 simulated penicillin fermentation batches, with fault detection and yield forecasts.',
+  tag:'Finding bad batches <b>early</b>.',
+  chips:['Python','PostgreSQL','PCA','Control charts','Power BI'],
+  pbr:['Manufacturing teams need to spot faulty batches and compare control strategies quickly.','PCA and Shewhart/EWMA control charts, ANOVA yield tests, and partial-batch forecasting in a reproducible pipeline.','Detected 7 of 10 fault batches and forecast final yield at 6% MAPE.']},
+ {id:'supplyradar',f:'ds',kind:'Data Science &middot; Supply risk',name:'SupplyRadar',lab:'Risk index + agent',tint:'rgba(255,140,110,.18)',
+  desc:'A semiconductor supply-risk index built from trade, price and disaster data, with an AI agent on top.',
+  tag:'Early warnings for <b>chip supply</b>.',
+  chips:['Databricks','Delta Lake','XGBoost','MLflow','LangGraph','Power BI'],
+  pbr:['Semiconductor supply disruptions are hard to see coming from raw trade data.','A Databricks pipeline, import forecasts scored into a risk index, and an agent that answers questions with cited figures.','Flagged 5 of 7 known disruptions; 83% correct on 40 evaluation questions.']},
+ {id:'fabtrace',f:'de',kind:'Data Engineering &middot; Lakehouse',name:'FabTrace',lab:'Medallion pipeline',tint:'rgba(150,200,120,.18)',
+  desc:'An Azure Databricks pipeline for semiconductor sensor and equipment telemetry data.',
+  tag:'Fab sensor data, <b>clean and queryable</b>.',
+  chips:['Azure Databricks','Delta Lake','Databricks SQL','GitHub Actions'],
+  pbr:['Raw equipment sensor data is wide, messy and slow to query.','A bronze-silver-gold Delta pipeline with schema checks, a star schema, and CI tests on every pull request.','45% faster analytical queries and 24 monitored data checks.']},
+ {id:'engineeringlens',f:'ai',kind:'AI Engineering &middot; RAG',name:'EngineeringLens',lab:'Knowledge search',tint:'rgba(200,170,255,.18)',
+  desc:'RAG over 500+ engineering case studies from companies like Netflix, Uber and Meta.',
+  tag:'System design lessons, <b>with citations</b>.',
+  chips:['Python','FastAPI','Pinecone','Claude API','Docker','AWS'],
+  pbr:['Engineering blog posts are scattered and hard to compare side by side.','A FastAPI RAG service with vector search and source-cited synthesis, tested on a hand-labeled query benchmark.','85%+ Recall@5 and under 2 s p95 query latency.']},
+ {id:'codecheck',f:'ai',kind:'AI Engineering &middot; Verification',name:'CodeCheck',lab:'LLM code checks',tint:'rgba(255,210,120,.18)',
+  desc:'A tool that only accepts LLM-written code after it passes unit tests, property tests and Z3 checks.',
+  tag:'LLM code, <b>proven before trusted</b>.',
+  chips:['Python','Claude API','Hypothesis','Z3','SQLite'],
+  pbr:['LLM-generated code often passes the given tests but fails on edge cases.','Property-based tests and Z3 bounded checks on 150 MBPP problems, with failures fed back for a retry.','92% verified pass rate, catching 7 wrong answers the unit tests missed.']},
+ {id:'fairscreen',f:'ai',kind:'Machine Learning &middot; Responsible AI',name:'FairScreen',lab:'NLP fairness',tint:'rgba(255,150,200,.18)',
+  desc:'A toxicity classifier fine-tuned on 1.8M comments, audited for fairness across identity groups.',
+  tag:'Moderation that is <b>accurate and fair</b>.',
+  chips:['PyTorch','Hugging Face','DistilBERT','Fairlearn','FastAPI'],
+  pbr:['Toxicity models often flag harmless comments that simply mention an identity.','A fine-tuned DistilBERT classifier with Fairlearn audits across 9 identity groups and reweighted training.','0.95 ROC-AUC and a 31% smaller worst-case false-positive gap.']},
+ {id:'waferscope',f:'ai',kind:'Machine Learning &middot; Computer vision',name:'WaferScope',lab:'Defect classifier',tint:'rgba(120,220,255,.16)',
+  desc:'A command-line tool and CNN that classifies defect patterns in 811K public wafer maps.',
+  tag:'Spotting wafer defects <b>at a glance</b>.',
+  chips:['PyTorch','OpenCV','NumPy','pytest'],
+  pbr:['Engineers need a fast way to review and classify wafer defect patterns without notebooks.','A data-cleaning and rendering CLI plus a compact CNN for 8 defect classes, with vectorized preprocessing.','84% macro-F1 on held-out wafers and 6x faster processing.']}
 ];
+const B={
+switchyard:[
+'Built a 500-task evaluation suite combining deterministic SQL/tool assertions with rubric-based LLM-as-judge scoring to measure agent reliability, reaching <b>86.8% end-to-end task success</b>.',
+'Architected a hierarchical multi-agent application on GCP with Google ADK and Gemini on Vertex AI, where a planner agent routes workflows across retrieval, SQL and action agents over a simulated legacy retail stack.',
+'Exposed a PostgreSQL ERP, a rate-limited REST API and a 3,200-document policy corpus through 3 MCP servers with least-privilege service accounts, <b>blocking 98% of 150</b> prompt-injection and PII-exfiltration tests.',
+'Traced agent behavior with OpenTelemetry into Cloud Trace and BigQuery (latency, token use, tool failures) and <b>cut cost per successful task 37%</b> through context pruning, retrieval caching and checkpointed state.'],
+answerloop:[
+'Trained a gradient-boosted answer-quality classifier on labeled Stack Exchange answers, escalating low-confidence cases to an LLM-as-judge rubric (Claude API), reaching <b>0.88 ROC-AUC</b> on held-out data.',
+'Designed a ranking and matching algorithm that scores answerers on tag expertise, historical accuracy and availability over <b>1.5M Stack Exchange posts</b> loaded into MongoDB via batched ETL.',
+'Replayed 20K historical questions against first-come routing, <b>cutting median time to an accepted answer by 34%</b>.',
+'Built behavioral fraud detection from velocity, vote-ring and duplicate-content signals, gating releases with pytest and Playwright tests in GitHub Actions CI.'],
+ev:[
+'Built an end-to-end ELT pipeline over three federal sources (NREL, AFDC, Census ACS5) with Airflow DAGs that refresh <b>~82K charging stations daily</b>, skipping unchanged pulls with a high-water-mark freshness check.',
+'Modeled a four-layer Snowflake warehouse with dbt (11 models) on a conformed state dimension, enforcing integrity with <b>145 automated data tests</b>.',
+'Turned counts into per-capita gap metrics across <b>6.02M registered EVs</b> and published a live Preset dashboard comparing states, regions and cities.'],
+vesperkv:[
+'Built a persistent key-value store in Go on an LSM tree, with a checksummed write-ahead log, skip-list memtables, SSTables with Bloom filters and background compaction to keep reads fast as data grows.',
+'Preserved <b>100% of acknowledged writes across 100 injected crash trials</b>, including crashes mid-write, by replaying the write-ahead log on restart.',
+'Checked every operation against an in-memory reference model over <b>100K randomized operations with 0 mismatches</b>.'],
+docket:[
+'Built a hybrid retrieval service over 25K chunks from 510 CUAD contracts, <b>improving clause Recall@10 by 8 points</b> over dense-only search with BM25/pgvector fusion and cross-encoder reranking at under 200 ms p95.',
+'Enforced matter-level access control and index freshness in a single PostgreSQL query path, validated across <b>15K concurrent</b> permission-change and document-update race cases.',
+'Built grounded answers with a citation verifier that rejects unsupported quotes and a tool-using agent for multi-document questions, comparing two LLMs on quality, latency and cost per query.'],
+citegmp:[
+'Built a hybrid retrieval pipeline over 21 CFR Parts 210-211 and FDA warning letters, fusing PostgreSQL full-text and pgvector search with a cross-encoder reranker, reaching <b>85% hit rate@5</b>.',
+'Added an abstention path that answers "not found in the provided documents" when evidence is weak, <b>correctly declining 84%</b> of unanswerable questions instead of guessing.',
+'Built an evaluation harness comparing keyword, vector, hybrid and reranked retrieval and checking each cited claim with an LLM judge, with final answers at <b>91% faithfulness</b>.'],
+patchbay:[
+'Wrote a framework-free agent loop in Python that searches, reads and edits repository files and runs tests through structured tool calls, with hard limits on steps, tokens and wall time.',
+'Ran every agent action in an isolated Docker sandbox with no network and a read-only filesystem outside the workspace, <b>blocking all 30</b> unsafe-command test cases.',
+'Built a benchmark of bugs injected into open-source Python repos and compared agent variants with and without code search and test feedback, <b>fixing 52% of tasks</b> with a local model served through Ollama.'],
+drivewatch:[
+'Framed predictive maintenance on Backblaze drive-health data (<b>58M drive-day records</b>), testing SMART attributes with Mann-Whitney U tests in SQL and pandas to shortlist the strongest predictors.',
+'Compared logistic regression, random forest and XGBoost with time-based splits to prevent leakage, selecting the final model on PR-AUC against the logistic baseline.',
+'Built a Streamlit app with SHAP risk drivers and an adjustable alert threshold, <b>catching 48% of failing drives at a 1% false-alarm rate</b> on a held-out future quarter.'],
+forecastlab:[
+'Assembled SEC EDGAR quarterly financials for 50 companies with FRED macro drivers on Databricks, profiling gaps, restatements and outliers to flag 61 unusable series.',
+'Built seasonal-naive and ARIMA baselines against XGBoost forecasts with lag and rolling features, scored with rolling-origin backtests, <b>cutting WAPE 8%</b> versus the best baseline.',
+'Explained forecasts with SHAP and documented assumptions, limitations and monitoring checks in an MLflow-tracked repo.'],
+batchlens:[
+'Loaded the IndPenSim fermentation dataset (100 batches, 10 with injected faults) into PostgreSQL and normalized yield by feed and raw-material use to compare control strategies.',
+'Applied PCA and Shewhart/EWMA control charts with a three-point alarm rule, <b>detecting 7 of 10 fault batches</b>, and tested yield differences across strategies with ANOVA.',
+'Automated the workflow in a reproducible Python pipeline with a Power BI report, forecasting final yield from partial batches at <b>6% MAPE</b> versus a mean baseline.'],
+supplyradar:[
+'Built a Databricks medallion pipeline on Delta Lake ingesting Census trade flows, FRED price indexes and USGS earthquake events, with data-quality checks that quarantine bad records.',
+'Forecast monthly imports per country with ARIMA and XGBoost tracked in MLflow, <b>cutting WAPE 9%</b> versus seasonal-naive, and scored residuals into a risk index that <b>flagged 5 of 7 known disruptions</b>.',
+'Served the index through Power BI and a LangGraph agent that calls Databricks SQL and 10-K retrieval as MCP tools, answering with cited figures at <b>83% correctness</b> on 40 questions.'],
+fabtrace:[
+'Built an Azure Databricks medallion pipeline ingesting UCI SECOM sensor runs (590 signals per wafer) and NASA C-MAPSS telemetry into Delta tables at <b>185K records/min</b>.',
+'Modeled a star schema in Databricks SQL with incremental MERGE transforms, partitioning and Z-ordering, <b>cutting analytical query time 45%</b> versus raw tables.',
+'Shipped CI/CD for data with GitHub Actions running pytest and SQL data tests on every pull request, deploying via Databricks Asset Bundles with 24 monitored checks.'],
+engineeringlens:[
+'Built a Python/FastAPI RAG application indexing <b>500+ engineering case studies</b> from companies like Netflix, Uber and Meta, combining Pinecone vector search with Claude API synthesis.',
+'Designed a retrieval evaluation pipeline over a hand-labeled benchmark of 100+ queries, reaching <b>85%+ Recall@5 and 0.75+ MRR</b> while tuning chunking, embeddings and top-k.',
+'Containerized the service with Docker and deployed it on AWS, bringing p95 query latency under 2 seconds.'],
+codecheck:[
+'Built a Python tool that has an LLM solve 150 MBPP problems and only accepts answers that pass the unit tests plus Hypothesis property-based tests for edge cases.',
+'Translated generated integer-arithmetic functions into Z3 constraints and checked them against reference solutions, <b>catching 7 wrong answers</b> the unit tests missed.',
+'Logged every attempt and failure reason in SQLite and fed failures back for a second try, reaching a <b>92% verified pass rate</b>.'],
+fairscreen:[
+'Fine-tuned a DistilBERT toxicity classifier with Hugging Face on <b>1.8M Jigsaw Civil Comments</b>, reaching 0.95 ROC-AUC on a held-out test set.',
+'Audited fairness with Fairlearn across 9 identity groups and <b>cut the worst false-positive-rate gap by 31%</b> with sample reweighting.',
+'Served the model through a FastAPI endpoint with batched inference at 86 ms p95 and published a model card covering intended use, limitations and fairness results.'],
+waferscope:[
+'Built a Python CLI that loads <b>811K public wafer maps</b> (WM-811K), cleans labels and renders defect maps and per-pattern statistics with OpenCV and Matplotlib.',
+'Trained a compact PyTorch CNN to classify 8 defect patterns, reaching <b>84% macro-F1</b> on held-out wafers with per-class confusion-matrix reports.',
+'Replaced Python loops with vectorized NumPy/OpenCV operations, <b>cutting processing time 6x</b>, and covered loaders and metrics with 35 pytest tests in CI.']
+};
 const GH='https://github.com/SanjuReddyK'; // swap in each repo link when ready
 
 const pinfo=document.getElementById('pinfo'),deck=document.getElementById('deck'),pcount=document.getElementById('pcount');
@@ -466,9 +666,8 @@ function info(){
   const p=list[pi];
   pinfo.innerHTML=`<div class="kind">${p.kind}</div><h3>${p.name}</h3><p class="desc">${p.desc}</p>
    <div class="chips">${p.chips.map(c=>`<span class="chip">${c}</span>`).join('')}</div>
-   <div class="more" id="more"><dl>
-     <div><dt>Problem</dt><dd>${p.pbr[0]}</dd></div><div><dt>Built</dt><dd>${p.pbr[1]}</dd></div><div class="res"><dt>Result</dt><dd>${p.pbr[2]}</dd></div></dl></div>
-   <div class="acts"><button class="btn light" id="rm">Read more</button><a class="btn" href="${GH}" target="_blank" rel="noopener">GitHub repo &nearr;</a></div>`;
+   <div class="more" id="more"><ul class="hl">${(B[p.id]||[]).map(x=>`<li>${x}</li>`).join('')}</ul></div>
+   <div class="acts"><button class="btn light" id="rm">Read more</button><a class="btn" href="${GH}" target="_blank" rel="noopener">GitHub &nearr;</a></div>`;
   document.getElementById('rm').onclick=e=>{const m=document.getElementById('more');m.classList.toggle('open');e.target.textContent=m.classList.contains('open')?'Show less':'Read more'};
   pcount.textContent=pad(pi+1)+' / '+pad(list.length);
 }
@@ -504,42 +703,72 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 
 
 /* ---------- hero: letter reveal + gentle tilt ---------- */
-document.querySelectorAll('[data-split]').forEach(el=>{
-  const t=el.textContent;el.textContent='';
-  [...t].forEach((c,n)=>{const sp=document.createElement('span');sp.className='ch';sp.textContent=c===' '?'\u00a0':c;
-    sp.style.transitionDelay=(n*35+(el.classList.contains('serif')?180:0))+'ms';el.appendChild(sp)});
-});
-/* name: letters rise, then decode from random glyphs; hover replays it */
-const GLY='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz0123456789<>/{}#*';
-function scramble(){
-  document.querySelectorAll('.name .ch').forEach((sp,n)=>{
-    const real=sp.dataset.c??(sp.dataset.c=sp.textContent);
-    if(real==='\u00a0')return;
-    if(!sp.style.width){sp.style.width=sp.getBoundingClientRect().width+'px';sp.style.textAlign='center'}
-    let k=0;const steps=8+n%5;clearInterval(sp._t);
-    sp._t=setInterval(()=>{
-      if(k++<steps){sp.textContent=GLY[Math.random()*GLY.length|0];sp.classList.add('sc')}
-      else{sp.textContent=real;sp.classList.remove('sc');clearInterval(sp._t)}
-    },45+n*3);
-  });
-}
-setTimeout(scramble,350);
-let lastS=0;document.querySelector('.name').addEventListener('pointerenter',()=>{if(Date.now()-lastS>1500){lastS=Date.now();scramble()}});
-
-/* rotating lines: 3D flip */
-(()=>{const it=[...document.querySelectorAll('#flip span')];let f=0;
-  setInterval(()=>{const cur=it[f];cur.classList.remove('on');cur.classList.add('out');
-    setTimeout(()=>cur.classList.remove('out'),700);
-    f=(f+1)%it.length;it[f].classList.add('on')},3000);
+const nameEl=document.querySelector('.name');
+const qi=new URLSearchParams(location.search).get('intro');if(['blur','rise','wipe','weight'].includes(qi))nameEl.dataset.intro=qi;
+/* hero: git commit intro */
+(()=>{const h=document.querySelector('.hdiff'),l1=document.getElementById('hn1'),l2=document.getElementById('hn2'),cur=document.querySelector('.hcur'),
+    ls=[...h.querySelectorAll('.hd-l')],role=document.querySelector('.hrole'),open=document.querySelector('.hopen');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.body.classList.add('js-diff');
+  const sl=ms=>new Promise(r=>setTimeout(r,ms));
+  const put=(el,t)=>{el.textContent=t;el.appendChild(cur)};
+  l1.textContent='hello,';put(l2,'world');
+  (async()=>{await sl(1000);ls[0].classList.add('on');l1.classList.add('red');l2.classList.add('red');await sl(800);
+    for(const el of [l2,l1]){let t=el.textContent;while(t.length){t=t.slice(0,-1);put(el,t);await sl(40)}}
+    [l1,l2].forEach(el=>{el.classList.remove('red');el.classList.add('green')});ls[1].classList.add('on');
+    for(const[el,t]of[[l1,'Sanjana'],[l2,'Reddy Katham']])for(let i=1;i<=t.length;i++){put(el,t.slice(0,i));await sl(60+Math.random()*35)}
+    await sl(300);[l1,l2].forEach(el=>el.classList.remove('green'));
+    ls[2].classList.add('on');role.classList.add('on');await sl(500);ls[3].classList.add('on');open.classList.add('on');
+  })();
 })();
 requestAnimationFrame(()=>setTimeout(()=>document.body.classList.add('loaded'),80));
-(()=>{const a=document.getElementById('arch');if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-  a.addEventListener('pointermove',e=>{const r=a.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-    a.style.transition='transform .2s';a.style.transform=`perspective(900px) rotateY(${x*8}deg) rotateX(${-y*8}deg)`});
-  a.addEventListener('pointerleave',()=>{a.style.transition='transform .6s';a.style.transform=''});
+/* hero photo carousel: polaroids */
+(()=>{
+  const wrap=document.getElementById('hdeck'),stage=document.getElementById('pstage'),cards=[...stage.querySelectorAll('.pola')],N=cards.length,DUR=3500;
+  const dotsEl=document.getElementById('pdots'),chipsEl=document.getElementById('pchips');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const rot=k=>((Math.sin(k*91.7)*10000)%1)*3;
+  const caps=cards.map(c=>c.querySelector('figcaption').textContent);
+  const dots=caps.map((c,k)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Photo '+(k+1)+': '+c);b.onclick=()=>go(k,k>=i?1:-1);dotsEl.appendChild(b);return b});
+  const chips=caps.map((c,k)=>{const b=document.createElement('button');b.type='button';b.textContent=c;b.onclick=()=>go(k,k>=i?1:-1);chipsEl.appendChild(b);return b});
+  let i=0,timer=null,paused=false;
+  function paint(prev,dir){
+    cards.forEach((c,k)=>{
+      if(k===i){c.style.transition='none';c.style.transform=`translate(calc(-50% + ${dir*60}%),calc(-50% + 30px)) rotate(${dir*8}deg)`;c.style.opacity=0;c.style.zIndex=2;
+        void c.offsetWidth;c.style.transition='';c.style.transform=`translate(-50%,-50%) rotate(${rot(k)}deg)`;c.style.opacity=1}
+      else if(k===prev){c.style.zIndex=1;c.style.transform=`translate(calc(-50% - ${dir*30}%),calc(-50% + 10px)) rotate(${-dir*6}deg) scale(.92)`;c.style.opacity=0}
+      else{c.style.opacity=0;c.style.zIndex=0}});
+    dots.forEach((d,k)=>d.classList.toggle('on',k===i));chips.forEach((d,k)=>d.classList.toggle('on',k===i));
+  }
+  function schedule(){clearTimeout(timer);if(reduce||paused)return;timer=setTimeout(()=>go(i+1,1),DUR)}
+  function go(k,dir=1){const prev=i;i=((k%N)+N)%N;if(i!==prev)paint(prev,dir);schedule()}
+  wrap.querySelector('.pnav.prev').onclick=()=>go(i-1,-1);wrap.querySelector('.pnav.next').onclick=()=>go(i+1,1);
+  let x0=null,swiped=false;
+  stage.addEventListener('pointerdown',e=>{x0=e.clientX});
+  stage.addEventListener('pointerup',e=>{if(x0==null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)>45){swiped=true;go(i+(d<0?1:-1),d<0?1:-1)}});
+  stage.addEventListener('click',()=>{if(swiped){swiped=false;return}go(i+1,1)});
+  stage.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(i+1,1)}if(e.key==='ArrowLeft'){e.preventDefault();go(i-1,-1)}});
+  wrap.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){paused=true;clearTimeout(timer)}});
+  wrap.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'){paused=false;schedule()}});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)clearTimeout(timer);else schedule()});
+  paint(null,1);setTimeout(schedule,1500);
 })();
 
-
+/* sections stack like pages: each one sticks when its bottom reaches the screen, and the next slides over it */
+(()=>{
+  const P=[...document.querySelectorAll('.stack')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fit=()=>P.forEach(p=>p.style.setProperty('--st',Math.min(0,innerHeight-p.offsetHeight)+'px'));
+  let ticking=false;
+  const upd=()=>{ticking=false;if(reduce)return;
+    P.forEach((p,k)=>{const nx=P[k+1];if(!nx){p.style.setProperty('--p',0);p.style.transform='';return}
+      const t=nx.getBoundingClientRect().top,pr=Math.max(0,Math.min(1,1-t/innerHeight));
+      p.style.setProperty('--p',pr.toFixed(3));p.style.transform=pr>0?`scale(${(1-.05*pr).toFixed(4)})`:'';p.style.transformOrigin=`50% ${-parseFloat(getComputedStyle(p).getPropertyValue('--st'))+innerHeight/2}px`})};
+  addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',()=>{fit();upd()});
+  const ro=new ResizeObserver(()=>{fit();upd()});P.forEach(p=>ro.observe(p));
+  fit();upd();
+})();
 </script>
 </body>
 </html>
