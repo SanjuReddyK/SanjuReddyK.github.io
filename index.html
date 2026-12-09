@@ -64,7 +64,7 @@
   .flip span.on{transform:rotateX(0);opacity:1}
   .flip span.out{transform:rotateX(90deg);opacity:0}
   .flip::before{content:"";position:absolute;left:0;top:50%;width:6px;height:6px;margin-top:-3px;border-radius:50%;background:#62e39b;box-shadow:0 0 10px #62e39b}
-  .hdiff{font:13px/1.7 var(--mono);color:var(--muted);margin-bottom:26px;max-width:580px}
+  .hdiff{font:12px/1.65 var(--mono);color:var(--muted);margin-bottom:26px;max-width:580px}
   .hd-head{color:#cfcfcf;margin-bottom:4px}.hd-hash{color:#ffc15e;margin-right:10px}
   .hd-l{padding:0 8px;border-radius:4px;transition:opacity .4s}
   .hd-l.del{color:#ff8a84;background:rgba(255,95,87,.12);text-decoration:line-through}
@@ -83,7 +83,7 @@
   .name .ln.green{color:#62e39b}
   .js-diff .hrole,.js-diff .hopen{opacity:0;transform:translateY(8px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
   .js-diff .hrole.on,.js-diff .hopen.on{opacity:1;transform:none}
-  @media (max-width:600px){.hdiff{font-size:10.5px;line-height:1.7}}
+  @media (max-width:600px){.hdiff{font-size:10px;line-height:1.7}}
   .hcta{display:flex;gap:10px;flex-wrap:wrap;opacity:0;transform:translateY(12px);transition:.9s var(--ease) .7s}
   .loaded .flip{opacity:1}.loaded .hcta{opacity:1;transform:none}
   .hdeck{justify-self:end;width:min(100%,340px);opacity:0;transform:translateY(30px);transition:1.1s var(--ease) .3s}
@@ -232,6 +232,7 @@
   .srow .chip{font-size:14px;padding:7px 14px;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.12)}
 
   /* ---------- recognition ---------- */
+  .rc .k{color:#7dffb5!important;font-weight:700!important}
   .rec{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
   .rc{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:28px;transition:.3s;position:relative}
   .rc:hover{border-color:#4a4a4a;transform:translateY(-3px)}
@@ -441,7 +442,7 @@
 <!-- ================= EDUCATION ================= -->
 <section class="stack" id="education">
   <div class="wrap">
-    <div class="sh rv"><h2>Education</h2><p>Where I studied, and the fundamentals under everything above.</p></div>
+    <div class="sh rv"><h2>Education</h2></div>
     <div class="edu">
       <div class="ec rv">
         <div class="in">
@@ -713,9 +714,9 @@ const qi=new URLSearchParams(location.search).get('intro');if(['blur','rise','wi
   const put=(el,t)=>{el.textContent=t;el.appendChild(cur)};
   l1.textContent='hello,';put(l2,'world');
   (async()=>{await sl(500);ls[0].classList.add('on');l1.classList.add('red');l2.classList.add('red');await sl(400);
-    for(const el of [l2,l1]){let t=el.textContent;while(t.length){t=t.slice(0,-1);put(el,t);await sl(40)}}
+    for(const el of [l2,l1]){let t=el.textContent;while(t.length){t=t.slice(0,-1);put(el,t);await sl(25)}}
     [l1,l2].forEach(el=>{el.classList.remove('red');el.classList.add('green')});ls[1].classList.add('on');
-    for(const[el,t]of[[l1,'Sanjana'],[l2,'Reddy Katham']])for(let i=1;i<=t.length;i++){put(el,t.slice(0,i));await sl(60+Math.random()*35)}
+    for(const[el,t]of[[l1,'Sanjana'],[l2,'Reddy Katham']])for(let i=1;i<=t.length;i++){put(el,t.slice(0,i));await sl(28+Math.random()*14)}
     await sl(300);[l1,l2].forEach(el=>el.classList.remove('green'));
     ls[2].classList.add('on');role.classList.add('on');await sl(500);ls[3].classList.add('on');open.classList.add('on');await sl(400);ls[4].classList.add('on');
   })();
